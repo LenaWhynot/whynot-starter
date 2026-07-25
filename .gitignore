@@ -5,3 +5,7 @@
 # Служебное
 .DS_Store
 node_modules/
+
+# Playwright skill local env (создаётся setup.sh, в git не нужен)
+**/skills/playwright/scripts/.venv/
+**/__pycache__/
