@@ -7,6 +7,7 @@
 import argparse
 import os
 import sys
+from urllib.parse import quote
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _VENV_PY = os.path.join(_HERE, ".venv", "bin", "python")
@@ -31,7 +32,7 @@ def main() -> int:
     if not os.path.exists(args.input_html):
         sys.exit(f"❌ нет файла: {args.input_html}")
 
-    url = "file://" + os.path.abspath(args.input_html)
+    url = "file://" + quote(os.path.abspath(args.input_html), safe="/")
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(
